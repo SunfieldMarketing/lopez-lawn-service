@@ -1,69 +1,224 @@
 @import "tailwindcss";
-@import "leaflet/dist/leaflet.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Material Design 3 Color System ── */
+  --color-primary: #006d37;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #2ecc71;
+  --color-on-primary-container: #005027;
+  --color-primary-fixed: #6bfe9c;
+  --color-primary-fixed-dim: #4ae183;
+  --color-on-primary-fixed: #00210c;
+  --color-on-primary-fixed-variant: #005228;
+  --color-inverse-primary: #4ae183;
+  --color-surface-tint: #006d37;
+
+  --color-secondary: #43655c;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #c2e8dc;
+  --color-on-secondary-container: #476960;
+  --color-secondary-fixed: #c5eadf;
+  --color-secondary-fixed-dim: #aacec3;
+  --color-on-secondary-fixed: #00201a;
+  --color-on-secondary-fixed-variant: #2b4d44;
+
+  --color-tertiary: #52652a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #a5bb76;
+  --color-on-tertiary-container: #394b13;
+  --color-tertiary-fixed: #d4eca2;
+  --color-tertiary-fixed-dim: #b8cf88;
+  --color-on-tertiary-fixed: #141f00;
+  --color-on-tertiary-fixed-variant: #3b4d14;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #f8f9ff;
+  --color-surface-bright: #f8f9ff;
+  --color-surface-dim: #cbdbf5;
+  --color-surface-variant: #d3e4fe;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #dce9ff;
+  --color-surface-container-highest: #d3e4fe;
+  --color-inverse-surface: #213145;
+  --color-inverse-on-surface: #eaf1ff;
+
+  --color-background: #f8f9ff;
+  --color-on-background: #0b1c30;
+  --color-on-surface: #0b1c30;
+  --color-on-surface-variant: #3d4a3e;
+
+  --color-outline: #6c7b6d;
+  --color-outline-variant: #bbcbbb;
+
+  /* ── Font Families ── */
+  --font-display-lg: var(--font-hanken), "Hanken Grotesk", sans-serif;
+  --font-headline-lg: var(--font-hanken), "Hanken Grotesk", sans-serif;
+  --font-headline-lg-mobile: var(--font-hanken), "Hanken Grotesk", sans-serif;
+  --font-headline-md: var(--font-hanken), "Hanken Grotesk", sans-serif;
+  --font-body-lg: var(--font-inter), "Inter", sans-serif;
+  --font-body-md: var(--font-inter), "Inter", sans-serif;
+  --font-label-md: var(--font-inter), "Inter", sans-serif;
+  --font-label-sm: var(--font-inter), "Inter", sans-serif;
+
+  /* ── Custom Spacing Scale ── */
+  --spacing-xxl: 48px;
+  --spacing-xl: 32px;
+  --spacing-lg: 24px;
+  --spacing-gutter: 24px;
+  --spacing-md: 16px;
+  --spacing-base: 8px;
+  --spacing-sm: 8px;
+  --spacing-xs: 4px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── Global Base ── */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
+  background-color: #f8f9ff;
+  color: #0b1c30;
 }
 
-/* Leaflet Map styles overrides to ensure it fills container and works smoothly */
-.leaflet-container {
+/* ── Material Symbols ── */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  display: inline-block;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* ── Before/After Comparison Slider ── */
+.comparison-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  user-select: none;
+}
+
+.comparison-slider img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.comparison-slider .img-before {
   z-index: 10;
-  border-radius: 0.75rem;
 }
 
-/* Glassmorphism utility */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+.comparison-slider .img-after {
+  z-index: 5;
 }
 
-.dark .glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.slider-control {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: white;
+  z-index: 20;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Animation utilities */
-@keyframes pulse-subtle {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
+.slider-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: #006d37;
+  border: 3px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ── FAQ Accordion ── */
+.faq-transition {
+  transition: all 0.3s ease-out;
+}
+
+details[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+/* ── Typography Scale Utilities ── */
+@layer utilities {
+  .text-display-lg {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
   }
-  50% {
-    transform: scale(1.03);
-    opacity: 0.95;
+  .text-headline-lg {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+    font-weight: 600;
   }
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 3s infinite ease-in-out;
+  .text-headline-lg-mobile {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+  .text-label-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+  }
 }

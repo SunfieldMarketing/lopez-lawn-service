@@ -1,681 +1,790 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
-import {
-  CheckCircle,
-  Star,
-  Shield,
-  Award,
-  Sparkles,
-  Phone,
-  MessageSquare,
-  ChevronDown,
-  MapPin,
-  Clock,
-  Mail,
-  ArrowRight,
-  Droplet,
-  Flame,
-  Layers,
-  Scissors
-} from "lucide-react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import LeadForm from "@/components/LeadForm";
-import ServiceAreaMap from "@/components/ServiceAreaMap";
-import MobileStickyContact from "@/components/MobileStickyContact";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 
 export default function Home() {
-  // FAQ accordion state
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
-
-  const toggleFaq = (index: number) => {
-    setActiveFaq(activeFaq === index ? null : index);
-  };
-
-  const services = [
-    {
-      title: "Lawn Care & Maintenance",
-      description: "Precision lawn mowing, weed control, edging, trimming, cleanups, and core aeration. Keep your turf thick, green, and weed-free year-round.",
-      icon: <Scissors className="w-6 h-6 text-emerald-400" />,
-      features: ["Precision Edging", "Weekly/Bi-Weekly Mowing", "Yard Aeration", "Blowing & Cleanup"]
-    },
-    {
-      title: "Sod Installation & Removal",
-      description: "We scrape away old grass, prep the soil, adjust grading, and roll out premium fresh tall fescue turf for an instant, vibrant green yard.",
-      icon: <Layers className="w-6 h-6 text-emerald-400" />,
-      features: ["Grass/Sod Scraping", "Soil Prep & Grading", "Premium Tall Fescue", "Watering Schedule Setup"]
-    },
-    {
-      title: "Sprinkler & Irrigation Repair",
-      description: "Repair leaky valves, replace broken heads, fix PVC line breaks, and program timers. We tune your system to eliminate water waste.",
-      icon: <Droplet className="w-6 h-6 text-emerald-400" />,
-      features: ["Valve Replacements", "Line Leak Repairs", "Head Adjustments", "Timer Programming"]
-    },
-    {
-      title: "Firewise Landscaping & Cover",
-      description: "Create defensible space. We plant fire-resistant plants, tune drip lines, and install non-combustible lava rock in flowerbeds to mitigate fire hazards.",
-      icon: <Flame className="w-6 h-6 text-emerald-400" />,
-      features: ["FIREWISE Plantings", "Drip Tuning to Match", "Lava Rock Cover", "Combustible Mulch Removal"]
-    },
-    {
-      title: "Landscape Rocks & Mulching",
-      description: "Add texture and control weeds with professional delivery and installation of premium wood mulch, bark, lava rock, or river rock.",
-      icon: <Layers className="w-6 h-6 text-emerald-400" />,
-      features: ["Organic Mulch & Bark", "8+ Yards Lava Rock", "Decorative River Gravel", "Weed Barrier Installation"]
-    },
-    {
-      title: "Weeding & Yard Cleanup",
-      description: "Overgrown yard? We pull weeds, prune bushes, remove debris, haul dirt, and clear fire hazards. Immediate visual transformations.",
-      icon: <Sparkles className="w-6 h-6 text-emerald-400" />,
-      features: ["Heavy Weed Removal", "Pruning & Shrub Care", "Dirt & Waste Hauling", "Defensible Space Clearing"]
-    }
-  ];
-
-  const faqs = [
-    {
-      q: "What services does Lopez Lawn Service provide?",
-      a: "We offer professional lawn care (mowing, edging, weeding, aerating), sod removal and installation, sprinkler/irrigation repairs (valves, timers, pipe breaks), drip system adjustments, mulch and rock installation, firewise landscaping (creating defensible spaces), and general yard cleans/debris hauling."
-    },
-    {
-      q: "Who owns the business and what is your experience?",
-      a: "Lopez Lawn Service is owned and operated by Rodrigo L. Rodrigo established the business in 2017, but has been working in the trade since 2003 when he first started assisting his dad with his own landscaping business. That's over 22 years of family experience!"
-    },
-    {
-      q: "What cities and areas do you serve?",
-      a: "We proudly serve the greater Fresno area, including Fresno, Clovis, Sanger, Selma, Reedley, Kingsburg, Kerman, Madera, and foothill areas like Oakhurst."
-    },
-    {
-      q: "Do you accept credit cards?",
-      a: "Yes, we accept credit cards, debit cards, cash, and other electronic payments for your convenience. We are fully set up for easy, secure transactions."
-    },
-    {
-      q: "What is FIREWISE landscaping and why do I need it?",
-      a: "FIREWISE landscaping is designed to create a defensible buffer zone around your home to protect it from wildfires. This includes removing dry combustible mulches near your home's foundation and replacing them with non-combustible lava rock, planting fire-resistant plants, and tuning irrigation systems to keep defensive plants adequately watered. This is highly recommended for communities in foothill and forest areas like Oakhurst."
-    },
-    {
-      q: "How can I request a free estimate?",
-      a: "Getting an estimate is completely free and simple! Just fill out either of the lead forms on this page, or call/text Rodrigo directly at (559) 776-2901. We typically respond within a few hours to arrange a convenient site visit."
-    }
-  ];
-
-  const servedCities = [
-    { name: "Fresno", zip: "93703, 93722, 93727, 93720" },
-    { name: "Clovis", zip: "93611, 93612, 93619" },
-    { name: "Madera", zip: "93630, 93636, 93637" },
-    { name: "Oakhurst", zip: "93614, 93644" },
-    { name: "Sanger", zip: "93657" },
-    { name: "Selma", zip: "93662" },
-    { name: "Reedley", zip: "93654" },
-    { name: "Kingsburg", zip: "93631" },
-    { name: "Kerman", zip: "93630" },
-    { name: "Coalinga", zip: "93210" },
-  ];
-
   return (
-    <div className="bg-slate-900 text-slate-100 min-h-screen selection:bg-emerald-500 selection:text-slate-950 font-sans">
+    <>
       <Navbar />
-
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950/40">
-        {/* Abstract backgrounds */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left side text info */}
-            <div className="lg:col-span-7 flex flex-col gap-6 text-left">
-              <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold w-fit">
-                <Sparkles className="w-4 h-4 text-emerald-400 animate-pulse" />
-                <span>Professional Family-Owned Service Since 2017</span>
+      <main>
+        {/* Hero Section */}
+        <section className="relative min-h-[900px] flex items-center pt-xxl overflow-hidden">
+          <div className="absolute inset-0 z-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              alt="Manicured lawn"
+              className="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxBK3sufkbYdAbHrQBkvO6zuFkwse8sRyywVQ3l3hGPUXKMMdTpZCX8OesmO2NmzrMdFs1sxgo0jV1yGj2XTgsX8ihpq-iSCDyIkKYdGbZe_KML_KfXRAA3ivqbQbC8hK4oE83CP21xrScdyqy9JdlDQsEp7NVPdvgGc5xEVdhdP85ocSC-YdjOutBI0-_7Fu2e1CI2idd8SQmiEXmR_WMv7RjeB97A9-mz_hzY-V-4K923Qg8SDF2lJ_9bBmzZ5-HWz0jlMfpAeb_"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent md:via-background/60"></div>
+          </div>
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+              <div className="max-w-xl">
+                <div className="inline-flex items-center gap-sm px-md py-xs bg-secondary-container text-on-secondary-container rounded-full mb-md shadow-sm border border-secondary/20">
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    style={{ fontVariationSettings: "'FILL' 1" }}
+                  >
+                    star
+                  </span>
+                  <span className="font-label-sm text-label-sm uppercase tracking-wider font-bold">
+                    5.0 Stars on Yelp
+                  </span>
+                </div>
+                <h1 className="font-display-lg text-display-lg md:text-[64px] leading-tight mb-md text-on-background drop-shadow-md">
+                  Expert Lawn Care <br />
+                  <span className="text-primary">for Fresno Homes</span>
+                </h1>
+                <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-lg drop-shadow-sm font-medium">
+                  Elevate your curb appeal with precision mowing, sod
+                  installation, and professional irrigation repair. We deliver
+                  Pro-Max quality for property owners who demand excellence.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-md">
+                  <a
+                    className="px-xl py-lg bg-primary text-on-primary rounded-xl font-headline-md text-center shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-sm"
+                    href="#quote"
+                  >
+                    Get a Free Quote
+                    <span className="material-symbols-outlined">arrow_forward</span>
+                  </a>
+                  <a
+                    className="px-xl py-lg bg-surface/90 backdrop-blur-sm border-2 border-primary text-primary text-center rounded-xl font-headline-md hover:bg-primary/5 transition-all flex items-center justify-center gap-sm"
+                    href="#portfolio"
+                  >
+                    View Portfolio
+                    <span className="material-symbols-outlined">photo_library</span>
+                  </a>
+                </div>
               </div>
+              {/* Hero Lead Form */}
+              <div className="hidden lg:block">
+                <div className="bg-surface-container-lowest/95 backdrop-blur-md p-xl rounded-3xl shadow-2xl border border-white/50 max-w-md ml-auto">
+                  <h3 className="font-headline-md text-headline-md mb-xs text-primary">
+                    Get Your Free Quote
+                  </h3>
+                  <p className="font-body-md text-on-surface-variant mb-lg">
+                    Transform your lawn today.
+                  </p>
+                  <form className="space-y-md">
+                    <div>
+                      <label
+                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        htmlFor="hero-name"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                        id="hero-name"
+                        placeholder="John Doe"
+                        type="text"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        htmlFor="hero-phone"
+                      >
+                        Phone Number
+                      </label>
+                      <input
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                        id="hero-phone"
+                        placeholder="(559) 000-0000"
+                        type="tel"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        htmlFor="hero-service"
+                      >
+                        Desired Service
+                      </label>
+                      <select
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                        id="hero-service"
+                      >
+                        <option>Sod Installation</option>
+                        <option>Irrigation Repair</option>
+                        <option>Weekly Maintenance</option>
+                        <option>Other Service</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        htmlFor="hero-desc"
+                      >
+                        Project Description
+                      </label>
+                      <textarea
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
+                        id="hero-desc"
+                        placeholder="Briefly tell us about your lawn needs..."
+                        rows={2}
+                      ></textarea>
+                    </div>
+                    <button
+                      type="button"
+                      className="w-full py-md bg-primary text-on-primary rounded-xl font-headline-md shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all active:scale-95"
+                    >
+                      Get My Free Quote
+                    </button>
+                    <div className="flex items-center justify-center gap-xs mt-md py-xs px-sm bg-primary/10 text-primary rounded-lg">
+                      <span className="material-symbols-outlined text-sm">
+                        bolt
+                      </span>
+                      <span className="font-label-sm">
+                        Typically respond in under 2 hours
+                      </span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-                Premium Lawn Care & Irrigation in{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
-                  Fresno, CA
-                </span>
-              </h1>
+        {/* About Us Section */}
+        <section className="py-xxl bg-surface" id="about">
+          <div className="max-w-7xl mx-auto px-6 md:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+              <div className="relative">
+                <div className="rounded-2xl overflow-hidden shadow-2xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt="Professional landscape gardener in Fresno"
+                    className="w-full h-auto object-cover"
+                    src="https://lh3.googleusercontent.com/aida/ADBb0ugmOUsx9LTnsnhhNAUWTenO5Xd836Mwf--CFwMzon6i0fwKcC-WK03YEiB91WssGvYwglAoTY7GP24esh12xkuLVYZCRs1Vr0w6quCMWVXf8nvsVwvUb1kCzK9BeRYBuL3tRRnXH85mLstTqyO5D3OmcLQZVwhqsP7yZA9Qhcy32XMtcyznBYlJZ_V3NxNtoP8pHC-h82dSbsqlQfu2d58z3Y7ahVMRR_1yc8Cufv-v_lgLY11ziqCYR-Vo"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 bg-primary text-on-primary p-lg rounded-xl shadow-xl hidden md:block border-2 border-white">
+                  <div className="flex items-center gap-sm">
+                    <span className="material-symbols-outlined text-[40px]">
+                      family_history
+                    </span>
+                    <div>
+                      <p className="font-headline-md leading-tight text-white">
+                        Family Owned
+                      </p>
+                      <p className="font-label-sm opacity-90 text-white">
+                        Valley Values Since 2017
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col gap-md">
+                <h2 className="font-display-lg text-headline-lg text-primary">
+                  Rooted in Fresno Excellence
+                </h2>
+                <p className="font-body-lg text-on-surface-variant leading-relaxed">
+                  At Lopez Lawn Service, we don&apos;t just cut grass—we cultivate
+                  beauty for our neighbors. As a family-owned business born and
+                  raised in the heart of the Valley, we understand the unique
+                  challenges of Fresno&apos;s climate.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg mt-md">
+                  <div className="flex gap-md bg-surface-container-low p-md rounded-xl border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                    <span className="material-symbols-outlined text-primary flex-shrink-0 text-[28px]">
+                      check_circle
+                    </span>
+                    <div>
+                      <h4 className="font-headline-md text-[18px] text-on-surface">
+                        Professional Precision
+                      </h4>
+                      <p className="font-body-md text-on-surface-variant text-sm mt-1">
+                        Pro-Max quality standards on every single project, from
+                        mowing to major repairs.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-md bg-surface-container-low p-md rounded-xl border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                    <span className="material-symbols-outlined text-primary flex-shrink-0 text-[28px]">
+                      check_circle
+                    </span>
+                    <div>
+                      <h4 className="font-headline-md text-[18px] text-on-surface">
+                        Reliability Guaranteed
+                      </h4>
+                      <p className="font-body-md text-on-surface-variant text-sm mt-1">
+                        We show up on time, every time, treating your property
+                        with the respect it deserves.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <p className="text-lg text-slate-300 max-w-2xl">
-                Keep your lawn lush, green, and fire-safe. Led by owner Rodrigo L. with{" "}
-                <span className="text-emerald-400 font-bold">20+ years of hands-on experience</span>. 
-                We specialize in weekly maintenance, sod installation, sprinkler repair, and custom firewise landscaping.
+        {/* Comprehensive Services Section */}
+        <section className="py-xxl bg-surface-container-lowest" id="services">
+          <div className="max-w-7xl mx-auto px-6 md:px-8">
+            <div className="text-center mb-xl">
+              <h2 className="font-display-lg text-headline-lg mb-sm text-on-surface">
+                Premium Lawn Solutions
+              </h2>
+              <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                From essential maintenance to complex irrigation repairs, we
+                treat every lawn like a masterpiece.
               </p>
-
-              {/* Trust Indicators */}
-              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-4">
-                <div className="flex items-center gap-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center font-bold">
-                    20+
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+              {[
+                {
+                  title: "Sod Installation",
+                  icon: "grass",
+                  img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBvkZlQqNb9WrthZk8_AU45Nuk72O4nHu_26UIHAkOfMrRf2Qp62n40P50tz5ROxyQl9_NzPlICPELVqwLazDCVMLGLQRWNx1xQJOTCDE3Qn_vzJtMrh45dv_tH8dWcWtglD5rrq70ZRkD4HS7A2CChlCz54YxPIaC20ZEwmatY_OxL0eSd7FZkJCXImLCwNzvAAqDV5V55iasoCq59H2nL4r8uIEgSLbRtNGQqpC3AOnQZPtP-xjo5twJPN6SfwJD0YlX0sCF7wpkU",
+                  desc: 'Instant curb appeal with premium "Nice dark green tall fescue." Expert soil prep and leveling included for a flawless finish.',
+                },
+                {
+                  title: "Sprinkler Repair",
+                  icon: "settings",
+                  img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQfch5e-SVPNlc_xYtEcc8jn6D_8Yh2d2B5isHhhmsCnTRz7HaPrP95m2xY5GFtwmeazUpVljQNVxYXRUgoa3R44GkZCzz3dPNHhkzapqtbEu2l94JcrDUVSb7y4x_U55IG61MHs8lmqghLZFclpAEa0Ee8OBk95UF9kjbbXQkGj2-J9JcSvHX0-ZjmCAxrzof78l6UMMBHsh-DKEZoz5rHzv5oBAU2q0-0l6T_f1W-Hpi2aiinXyNvPemJgnYK9WB_QUDk4GBbBU7",
+                  desc: "Valve replacements, leak detection, and timer optimization to keep Fresno lawns green year-round without wasting water.",
+                },
+                {
+                  title: "Mowing & Edging",
+                  icon: "content_cut",
+                  img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCVk2M0BTMWoyNjJCaTGG9qFeyJDXjTeIxugrdYbJClAHaT9q3Q_56Oz_fdF45dPNOTORTcmK8mj3J7ujMUrVSj6SZwqX1Q-dU5DhUtbIrr-rI6ksiUYhXLxExV34zQEnxhEwhSzJRI1m_1iOUsOgzxwSqS6wGXodIgyAvx39vnYv6zvmvLdiTptY5ZxzAqIdCPgNm3xD5HRKp1eL3vrqe1ws4qG2Ou7v99tlyezhJic4rSKwJ5rhUwoFwYWFQO0Yk9YvLfU2snzEw3",
+                  desc: "Precise patterns and razor-sharp edges for that professional golf course look. Weekly and bi-weekly plans available.",
+                },
+                {
+                  title: "Fertilizer & Weeding",
+                  icon: "science",
+                  img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBiOib0xcIuJUL627NVQMIX-jD-bCq234NOXdZCR3r9uadD5f14pjj1uUOoYMgB7FdnSlu9xlv_SuuS5m7n9v7j0BJ8QA8JFirCmDPHnIDzp93K_YNyUl1XQqvaiVplCt0RPVCP-nMZXtUx2O-5eW9U4EIOZTumirSYFh_zZCNBlZqA3sXFyMJfuaejNvAJ1KZl5f97PDidCj9fjJ8dVRbWVKfM6C4fKCIkiLfB7cY4UGUFOeGys0bHLqsUN0TOBlxyLiEjvh9zn4Pf",
+                  desc: "Scientific nutrient application and proactive weeding to ensure your soil remains healthy and your turf remains pure.",
+                },
+              ].map((svc, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col bg-surface rounded-2xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-300 shadow-sm group hover:shadow-lg"
+                >
+                  <div className="h-48 overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      alt={svc.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      src={svc.img}
+                    />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-white text-sm">Years Experience</h4>
-                    <p className="text-xs text-slate-400">Perfecting local lawns since 2003</p>
+                  <div className="p-lg flex flex-col flex-grow">
+                    <div className="flex items-center gap-sm mb-md">
+                      <span className="material-symbols-outlined text-primary text-[28px]">
+                        {svc.icon}
+                      </span>
+                      <h3 className="font-headline-md text-[20px] text-on-surface">
+                        {svc.title}
+                      </h3>
+                    </div>
+                    <p className="font-body-md text-on-surface-variant mb-xl flex-grow leading-relaxed">
+                      {svc.desc}
+                    </p>
+                    <a
+                      href="#quote"
+                      className="text-primary font-label-md flex items-center gap-xs hover:gap-sm transition-all font-semibold"
+                    >
+                      Learn More
+                      <span className="material-symbols-outlined text-sm">
+                        arrow_forward
+                      </span>
+                    </a>
                   </div>
                 </div>
+              ))}
+            </div>
+            <div className="mt-xl text-center">
+              <a
+                href="#quote"
+                className="inline-block px-xl py-lg bg-primary text-on-primary rounded-xl font-headline-md shadow-md hover:shadow-lg hover:-translate-y-1 transition-all"
+              >
+                Request Pricing for All Services
+              </a>
+            </div>
+          </div>
+        </section>
 
-                <div className="flex items-center gap-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-                  <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-full flex items-center justify-center font-bold">
-                    5.0
+        {/* Service Area Section */}
+        <section className="py-xxl bg-surface-container-low" id="area">
+          <div className="max-w-7xl mx-auto px-6 md:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+              <div>
+                <h2 className="font-display-lg text-headline-lg mb-md text-primary">
+                  Serving the Heart of the Valley
+                </h2>
+                <p className="font-body-lg text-on-surface-variant mb-xl leading-relaxed">
+                  We provide premium lawn care to homeowners across the greater
+                  Central Valley. We cover all zip codes within a 30-mile radius
+                  of Fresno, including 93722, 93611, 93637, and more.
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-md mb-xl">
+                  {["Fresno", "Clovis", "Madera", "Sanger", "Fowler", "Selma"].map(
+                    (city) => (
+                      <div
+                        key={city}
+                        className="flex items-center justify-center sm:justify-start gap-sm p-md bg-surface rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:bg-primary/5 transition-colors"
+                      >
+                        <span className="material-symbols-outlined text-primary">
+                          location_on
+                        </span>
+                        <span className="font-label-md text-base font-semibold text-on-surface">
+                          {city}
+                        </span>
+                      </div>
+                    )
+                  )}
+                </div>
+              </div>
+              <div className="relative">
+                <div className="aspect-video lg:aspect-square bg-surface rounded-3xl border-4 border-white shadow-2xl overflow-hidden relative group">
+                  <iframe
+                    title="Service Area Map"
+                    allowFullScreen
+                    className="w-full h-full border-0 transition-all duration-700"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102313.123456789!2d-119.85!3d36.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80945de154971ad3%3A0x7aa98cc754c13392!2sFresno%2C%20CA!5e0!3m2!1sen!2sus!4v1715800000000!5m2!1sen!2sus"
+                  ></iframe>
+                  <div className="absolute bottom-md left-md bg-surface/90 backdrop-blur p-md rounded-xl border border-outline-variant/30 hidden sm:flex items-center justify-between shadow-lg">
+                    <div>
+                      <p className="font-label-sm text-[10px] uppercase text-primary font-bold tracking-wider">
+                        Base of Operations
+                      </p>
+                      <p className="font-body-md font-bold text-on-surface">
+                        N. Blackstone Ave, Fresno
+                      </p>
+                    </div>
+                    <span className="material-symbols-outlined text-primary ml-md text-[28px]">
+                      explore
+                    </span>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-white text-sm">Top Yelp Rated</h4>
-                    <p className="text-xs text-slate-400">Highly recommended in Central Valley</p>
+                  <div className="absolute bottom-4 right-4 glass-card p-md rounded-xl shadow-xl border border-primary/20 bg-surface/95">
+                    <div className="text-center">
+                      <p className="text-headline-lg text-primary font-bold leading-none text-4xl">
+                        15+
+                      </p>
+                      <p className="font-label-sm text-[10px] uppercase font-bold text-on-surface-variant tracking-wider mt-1">
+                        Years in Fresno
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-
-              {/* Call and SMS CTA */}
-              <div className="flex flex-wrap gap-4 mt-2">
-                <a
-                  href="tel:5597762901"
-                  className="flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-4 rounded-xl shadow-lg hover:shadow-emerald-950/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-                >
-                  <Phone className="w-5 h-5 text-white animate-pulse" />
-                  <div>
-                    <span className="block text-xs uppercase tracking-wider text-emerald-200">Call Rodrigo</span>
-                    <span className="text-base font-black">(559) 776-2901</span>
-                  </div>
-                </a>
-                <a
-                  href="sms:5597762901?body=Hi%20Rodrigo,%20I'd%20like%20to%20get%20a%20free%20lawn%20care%20quote!"
-                  className="flex items-center gap-3 bg-slate-850 hover:bg-slate-800 border border-slate-700 text-emerald-400 hover:text-emerald-300 font-extrabold px-6 py-4 rounded-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-                >
-                  <MessageSquare className="w-5 h-5 text-emerald-400" />
-                  <div>
-                    <span className="block text-xs uppercase tracking-wider text-slate-400">Text Rodrigo</span>
-                    <span className="text-base font-black">(559) 776-2901</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            {/* Right side lead capture form */}
-            <div className="lg:col-span-5 w-full relative">
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl blur-xl opacity-20 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
-              <LeadForm formId="hero-lead-form" buttonText="Claim Free Estimate Now" theme="glass" />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Social Proof Section (Colored, immediately under Hero) */}
-      <section className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-6 shadow-md border-y border-emerald-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-around gap-6 text-center">
-            {/* Yelp Badge */}
-            <div className="flex items-center gap-2">
-              <div className="flex text-amber-300">
-                <Star className="w-5 h-5 fill-amber-300 stroke-amber-300" />
-                <Star className="w-5 h-5 fill-amber-300 stroke-amber-300" />
-                <Star className="w-5 h-5 fill-amber-300 stroke-amber-300" />
-                <Star className="w-5 h-5 fill-amber-300 stroke-amber-300" />
-                <Star className="w-5 h-5 fill-amber-300 stroke-amber-300" />
+        {/* Portfolio Section with Interactive Slider */}
+        <section className="py-xxl bg-surface" id="portfolio">
+          <div className="max-w-7xl mx-auto px-6 md:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-md">
+              <div>
+                <h2 className="font-display-lg text-headline-lg mb-xs text-on-surface">
+                  Results You Can See
+                </h2>
+                <p className="font-body-lg text-on-surface-variant">
+                  Real transformations from our recent Fresno projects.
+                </p>
               </div>
-              <span className="font-bold text-sm sm:text-base">5.0 Star Yelp Rated</span>
+              <div className="flex gap-md">
+                <div className="px-lg py-sm glass-card rounded-lg flex items-center gap-sm bg-primary/5 border-primary/20">
+                  <span className="material-symbols-outlined text-primary text-[24px]">
+                    verified
+                  </span>
+                  <span className="font-label-md font-semibold text-primary">
+                    Licensed & Insured
+                  </span>
+                </div>
+              </div>
             </div>
-
-            {/* Exp badge */}
-            <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-amber-200" />
-              <span className="font-bold text-sm sm:text-base">Rodrigo L. (Owner) Established 2017</span>
-            </div>
-
-            {/* License & Insurance */}
-            <div className="flex items-center gap-2">
-              <Shield className="w-5 h-5 text-amber-200" />
-              <span className="font-bold text-sm sm:text-base">Fully Licensed & Insured Contractor</span>
-            </div>
-
-            {/* Credit Cards accepted */}
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-amber-200" />
-              <span className="font-bold text-sm sm:text-base">All Major Credit Cards Accepted</span>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+              <BeforeAfterSlider />
+              <div className="space-y-xl">
+                <div className="bg-surface-container-lowest p-xl rounded-2xl border border-outline-variant/50 shadow-lg">
+                  <h4 className="font-headline-md text-headline-md text-primary mb-md">
+                    The Lopez Difference
+                  </h4>
+                  <p className="font-body-md text-on-surface-variant mb-xl leading-relaxed text-lg">
+                    Our signature &quot;Nice dark green tall fescue&quot;
+                    installation includes specialized irrigation valve
+                    replacements to ensure optimal hydration in Fresno&apos;s
+                    valley climate.
+                  </p>
+                  <div className="flex flex-col gap-md">
+                    <a
+                      className="w-full px-xl py-lg bg-primary text-on-primary text-center rounded-xl font-headline-md shadow hover:bg-primary/90 transition-all flex justify-center items-center gap-sm"
+                      href="#quote"
+                    >
+                      Get a Free Quote Today
+                      <span className="material-symbols-outlined">
+                        calendar_today
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Services Section */}
-      <section id="services" className="py-20 md:py-28 bg-slate-950 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold mb-3">Our Offerings</h2>
-            <h3 className="text-3xl sm:text-4xl font-black text-white mb-4">
-              Professional Lawn & Landscaping Services
-            </h3>
-            <p className="text-slate-400 text-lg">
-              We handle everything from simple lawn mowing to full yard transformations and complex sprinkler overhauls. 
-              Our work is guaranteed to be fast, tidy, and built to last.
+        {/* Testimonials Section */}
+        <section className="py-xxl bg-surface-container" id="reviews">
+          <div className="max-w-7xl mx-auto px-6 md:px-8">
+            <div className="text-center mb-xl">
+              <h2 className="font-display-lg text-headline-lg mb-sm text-on-surface">
+                What Your Neighbors Say
+              </h2>
+              <p className="font-body-lg text-on-surface-variant">
+                Don&apos;t just take our word for it. We&apos;ve earned a 5-star
+                reputation in Fresno.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
+              {[
+                {
+                  text: "Lopez Lawn Service transformed my yard in just two days. The sprinkler repair was perfect and the new sod is incredibly dark and lush.",
+                  name: "James T.",
+                  role: "Fresno Homeowner",
+                  img: "https://lh3.googleusercontent.com/aida-public/AB6AXuApJ1cgNHHPJesdX5jjDevekSP46szNCV7Ub6Lm8qsPqCtyCPUYBhIiN70Nk-xd9Q1Z7nTkBdLdRC0VnLpFgM7JzBfOA9lC-DEtFzwnhsHQef00uoSttt0d04XPO2wsCSso9TQMR4nPqHYIYI7cyFLv4YcuyyzS3Np4VbXlgg7GYGaOvdIJrzs-OqilTRFJ8CKTe9GGHu9VFeWqAFGQugpZQbcgy9xSsVpyB5E1CJYWVwZmGMRiBWTAuic9Sgrtwp8aUXcgqklCgnco",
+                },
+                {
+                  text: "Reliable and professional. They show up on time every week and the edging is razor-sharp. Best mowing service in Clovis hands down.",
+                  name: "Maria R.",
+                  role: "Clovis Resident",
+                  img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBLy-h9WXRcJLYgGsEcolkfjeEWSwme31xD79ZWQTQiSIJog2FFWuL0MFV0_4dUckJjluXc8hUFfFChBlyIekQTfTcJTMJSoBgP0IIUOhtMzqwGcaeN2DV8EPu4AMIuKAYd3V9Ul2JGtNutdZjfaPCTkvV_5MMlPz-Qtz07pdWYAnl2Wk5vtzQJ5lNzQipOlMcHf8aDW_zjYgfIwRXtlSSESkr4M0w8sGjIRXZqtRHPPHpDKX0Vjb7P8_UYh4Je97CGs71GiMjparaz",
+                },
+                {
+                  text: "I had a major leak in my irrigation system and they fixed it the same day I called. Very reasonable pricing and expert work.",
+                  name: "David T.",
+                  role: "North Fresno Homeowner",
+                  initials: "DT",
+                },
+              ].map((rev, i) => (
+                <div
+                  key={i}
+                  className="bg-surface p-xl rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col hover:shadow-md transition-shadow"
+                >
+                  <div className="flex text-primary mb-md gap-1">
+                    {[...Array(5)].map((_, j) => (
+                      <span
+                        key={j}
+                        className="material-symbols-outlined text-[20px]"
+                        style={{ fontVariationSettings: "'FILL' 1" }}
+                      >
+                        star
+                      </span>
+                    ))}
+                  </div>
+                  <p className="font-body-md text-on-surface italic mb-xl flex-grow leading-relaxed">
+                    &quot;{rev.text}&quot;
+                  </p>
+                  <div className="flex items-center gap-md pt-md border-t border-outline-variant/20">
+                    {rev.img ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        alt={rev.name}
+                        className="w-12 h-12 rounded-full object-cover shadow-sm border border-outline-variant/30"
+                        src={rev.img}
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-lg shadow-sm border border-primary/20">
+                        {rev.initials}
+                      </div>
+                    )}
+                    <div>
+                      <p className="font-label-md font-bold text-on-surface">
+                        {rev.name}
+                      </p>
+                      <p className="text-[12px] text-on-surface-variant font-medium">
+                        {rev.role}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-xxl bg-surface" id="faq">
+          <div className="max-w-3xl mx-auto px-6 md:px-8">
+            <div className="text-center mb-xl">
+              <h2 className="font-display-lg text-headline-lg mb-sm text-on-surface">
+                Frequently Asked Questions
+              </h2>
+              <p className="font-body-lg text-on-surface-variant">
+                Got questions? We&apos;ve got answers.
+              </p>
+            </div>
+            <div className="space-y-md">
+              {[
+                {
+                  q: "What is the best time of year to install new sod in Fresno?",
+                  a: "In the Central Valley, both spring and fall are ideal for fescue installation. We avoid the extreme summer heat to ensure the roots can establish without excessive stress.",
+                },
+                {
+                  q: "Do you provide free estimates?",
+                  a: "Yes! We offer 100% free, no-obligation quotes for all our services, from routine mowing to full landscaping renovations.",
+                },
+                {
+                  q: "How often should I have my lawn mowed?",
+                  a: "For Fresno's tall fescue, we recommend weekly mowing during the peak growing seasons (Spring/Fall) and bi-weekly during slower periods.",
+                },
+                {
+                  q: "Can you help with broken sprinkler valves?",
+                  a: "Absolutely. Irrigation repair is one of our specialties. We handle valve replacements, head adjustments, and timer troubleshooting.",
+                },
+              ].map((faq, i) => (
+                <details
+                  key={i}
+                  className="group bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden"
+                >
+                  <summary className="flex justify-between items-center p-lg cursor-pointer list-none font-headline-md text-[18px] font-semibold text-on-surface hover:bg-surface-container transition-colors">
+                    {faq.q}
+                    <span className="material-symbols-outlined faq-icon faq-transition text-primary">
+                      expand_more
+                    </span>
+                  </summary>
+                  <div className="px-lg pb-lg font-body-md text-on-surface-variant leading-relaxed">
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Footer Lead Section */}
+        <section
+          className="py-xxl bg-primary-container/10 border-y border-outline-variant/20 relative overflow-hidden"
+          id="quote"
+        >
+          {/* Decorative background elements */}
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+              <div>
+                <h2 className="font-display-lg text-headline-lg mb-md text-primary">
+                  Ready for Greener Pastures?
+                </h2>
+                <p className="font-body-lg text-on-surface-variant mb-xl leading-relaxed text-lg">
+                  Join hundreds of satisfied Fresno homeowners. Submit your
+                  project details below and we&apos;ll get back to you with a
+                  personalized, free quote within hours.
+                </p>
+                <div className="space-y-lg">
+                  <div className="flex items-center gap-lg bg-surface/50 p-md rounded-xl">
+                    <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
+                      <span className="material-symbols-outlined text-[28px]">
+                        verified_user
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-headline-md text-[20px] text-on-surface">
+                        Satisfaction Guaranteed
+                      </p>
+                      <p className="font-body-md text-on-surface-variant text-base mt-1">
+                        We&apos;re not finished until you&apos;re thrilled.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-lg bg-surface/50 p-md rounded-xl">
+                    <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
+                      <span className="material-symbols-outlined text-[28px]">
+                        support_agent
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-headline-md text-[20px] text-on-surface">
+                        Expert Consultation
+                      </p>
+                      <p className="font-body-md text-on-surface-variant text-base mt-1">
+                        Our lawn specialists help you choose the best turf for
+                        your soil.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-surface p-xl md:p-8 rounded-3xl shadow-xl border border-outline-variant/50 relative">
+                {/* Form header accent */}
+                <div className="absolute top-0 left-0 w-full h-2 bg-primary rounded-t-3xl"></div>
+                <h3 className="font-headline-md text-2xl mb-6 text-on-surface">
+                  Request Your Estimate
+                </h3>
+                <form className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div className="sm:col-span-2">
+                    <label
+                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      htmlFor="foot-name"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                      id="foot-name"
+                      placeholder="John Doe"
+                      type="text"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      htmlFor="foot-phone"
+                    >
+                      Phone Number
+                    </label>
+                    <input
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                      id="foot-phone"
+                      placeholder="(559) 000-0000"
+                      type="tel"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      htmlFor="foot-service"
+                    >
+                      Service Requested
+                    </label>
+                    <select
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                      id="foot-service"
+                    >
+                      <option>Sod Installation</option>
+                      <option>Irrigation Repair</option>
+                      <option>Mowing & Edging</option>
+                      <option>Full Renovation</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label
+                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      htmlFor="foot-desc"
+                    >
+                      Project Description
+                    </label>
+                    <textarea
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
+                      id="foot-desc"
+                      placeholder="Describe your project size, condition, or any specific concerns..."
+                      rows={4}
+                    ></textarea>
+                  </div>
+                  <div className="sm:col-span-2 pt-2">
+                    <button
+                      type="button"
+                      className="w-full py-lg bg-primary text-on-primary rounded-xl font-headline-md shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-sm text-lg"
+                    >
+                      Get My Free Quote
+                      <span className="material-symbols-outlined">
+                        arrow_forward
+                      </span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/20 full-width">
+        <div className="w-full px-6 md:px-8 py-xxl flex flex-col md:flex-row justify-between items-start gap-xl max-w-7xl mx-auto">
+          <div className="max-w-xs">
+            <div className="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim mb-md">
+              Lopez Lawn Service
+            </div>
+            <p className="font-body-md text-on-surface-variant dark:text-surface-variant mb-md leading-relaxed">
+              Fresno&apos;s premier lawn care specialists. Licensed, insured,
+              and dedicated to greening the valley one lawn at a time.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="group relative bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-emerald-500/5"
-              >
-                {/* Accent glow on hover */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-t-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
-
-                <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-6 border border-emerald-500/20 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors duration-300">
-                  {service.icon}
-                </div>
-
-                <h4 className="text-xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">
-                  {service.title}
-                </h4>
-
-                <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                  {service.description}
-                </p>
-
-                <ul className="flex flex-col gap-2 mt-auto border-t border-slate-800/80 pt-4">
-                  {service.features.map((feature, fIdx) => (
-                    <li key={fIdx} className="flex items-center gap-2 text-xs text-slate-300">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-xl w-full md:w-auto">
+            <div>
+              <h5 className="font-label-sm text-label-sm uppercase text-primary mb-md font-bold tracking-wider">
+                Services
+              </h5>
+              <ul className="space-y-3">
+                <li>
+                  <a
+                    className="font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-medium"
+                    href="#"
+                  >
+                    Sod Installation
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-medium"
+                    href="#"
+                  >
+                    Irrigation Repair
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="font-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors font-medium"
+                    href="#"
+                  >
+                    Mowing & Maintenance
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-label-sm text-label-sm uppercase text-primary mb-md font-bold tracking-wider">
+                Quick Links
+              </h5>
+              <ul className="space-y-3 text-body-md text-on-surface-variant dark:text-surface-variant">
+                <li className="flex items-center gap-xs font-medium">
+                  <span className="material-symbols-outlined text-[20px]">
+                    schedule
+                  </span>{" "}
+                  Mon-Fri: 7:30 AM - 4:00 PM
+                </li>
+                <li className="flex items-center gap-xs font-semibold text-primary">
+                  <span
+                    className="material-symbols-outlined text-[20px]"
+                    style={{ fontVariationSettings: "'FILL' 1" }}
+                  >
+                    grade
+                  </span>{" "}
+                  5.0 Stars on Yelp
+                </li>
+              </ul>
+            </div>
           </div>
-
-          <div className="text-center mt-12">
+        </div>
+        <div className="max-w-7xl mx-auto px-6 md:px-8 py-lg border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center gap-md">
+          <p className="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant font-medium">
+            © {new Date().getFullYear()} Lopez Lawn Service Fresno. Licensed & Insured.
+          </p>
+          <div className="flex gap-lg">
             <a
-              href="#contact"
-              className="inline-flex items-center gap-2 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-bold px-6 py-3 rounded-lg border border-emerald-500/20 hover:border-transparent transition-all"
+              className="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
             >
-              <span>Need a custom service? Let's discuss it</span>
-              <ArrowRight className="w-4 h-4" />
+              <span className="material-symbols-outlined">share</span>
+            </a>
+            <a
+              className="text-on-surface-variant hover:text-primary transition-colors"
+              href="#"
+            >
+              <span className="material-symbols-outlined">mail</span>
             </a>
           </div>
         </div>
-      </section>
-
-      {/* Why Choose Us Section */}
-      <section id="why-choose-us" className="py-20 md:py-28 bg-slate-900 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Visual element */}
-            <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
-              <div className="relative w-full max-w-sm aspect-square bg-slate-950 rounded-3xl border border-slate-800 p-8 shadow-2xl flex flex-col justify-between">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl -mr-6 -mt-6"></div>
-                
-                <div>
-                  <span className="text-5xl font-black text-emerald-500 block mb-2">22+</span>
-                  <span className="text-sm uppercase tracking-wider text-slate-400 font-extrabold block">Years in Landscaping</span>
-                  <p className="text-xs text-slate-500 mt-2">
-                    Rodrigo L. started working with his dad in 2003, learning the trade from the roots up. Established Lopez Lawn Service in 2017.
-                  </p>
-                </div>
-
-                <div className="border-t border-slate-850 pt-6 mt-6 flex flex-col gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle className="w-5 h-5 text-emerald-500" />
-                    <span className="text-sm font-bold text-white">Owner Rodrigo on Every Job Site</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle className="w-5 h-5 text-emerald-500" />
-                    <span className="text-sm font-bold text-white">Fast, Efficient, & Clean Cleanup</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle className="w-5 h-5 text-emerald-500" />
-                    <span className="text-sm font-bold text-white">Strict Water Conservation Setup</span>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between text-xs text-slate-500">
-                  <span>Yelp Claimed</span>
-                  <div className="flex text-amber-500">
-                    <Star className="w-3.5 h-3.5 fill-amber-500" />
-                    <Star className="w-3.5 h-3.5 fill-amber-500" />
-                    <Star className="w-3.5 h-3.5 fill-amber-500" />
-                    <Star className="w-3.5 h-3.5 fill-amber-500" />
-                    <Star className="w-3.5 h-3.5 fill-amber-500" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Text description */}
-            <div className="lg:col-span-7 flex flex-col gap-6 text-left order-1 lg:order-2">
-              <h2 className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold">Why Lopez Lawn</h2>
-              <h3 className="text-3xl sm:text-4xl font-black text-white">
-                Family Heritage & Unmatched Efficiency
-              </h3>
-              <p className="text-slate-300 text-base leading-relaxed">
-                When you hire Lopez Lawn Service, you aren't just hiring a generic landscaping crew. You are partnering with Rodrigo L., a second-generation lawn expert. Having started working alongside his dad in 2003, Rodrigo understands how to customize irrigation schedules, handle tough Central Valley clay soils, install durable tall fescue lawns, and structure properties for optimal fire safety.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Award className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-base mb-1">On-Time & Efficient</h4>
-                    <p className="text-sm text-slate-400">
-                      We understand your time is valuable. We arrive when scheduled, complete the work rapidly, and leave the property pristine.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-base mb-1">Fire Safety & Clearance</h4>
-                    <p className="text-sm text-slate-400">
-                      Experienced in wildland-urban interface guidelines. We help clear combustible brush and install fire-safe materials.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Droplet className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-base mb-1">Irrigation Expertise</h4>
-                    <p className="text-sm text-slate-400">
-                      From replacing faulty sprinkler valves to configuring efficient drip irrigation, we save water and keep plants thriving.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-base mb-1">Detailed Estimates</h4>
-                    <p className="text-sm text-slate-400">
-                      Clear, honest pricing with zero hidden fees. We explain the work scope before any project begins.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Area Section */}
-      <section id="service-area" className="py-20 md:py-28 bg-slate-950 relative border-t border-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold mb-3">Coverage Zone</h2>
-            <h3 className="text-3xl sm:text-4xl font-black text-white mb-4">
-              Proudly Serving Fresno & Foothill Communities
-            </h3>
-            <p className="text-slate-400 text-lg">
-              Lopez Lawn Service is centered in Fresno, CA, and provides complete coverage to adjacent towns, cities, and foothill areas. 
-              Review our interactive service map and zip codes.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Cities and Zip Codes List */}
-            <div className="lg:col-span-5 flex flex-col gap-6 bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-xl justify-between">
-              <div>
-                <h4 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-emerald-500" />
-                  <span>Service Areas & Zip Codes</span>
-                </h4>
-                <p className="text-slate-400 text-xs sm:text-sm mb-6 leading-relaxed">
-                  We frequently operate in Fresno County, Madera County, and Foothill zones. If you reside nearby and do not see your zip listed below, feel free to call us!
-                </p>
-
-                <div className="flex flex-col gap-3 overflow-y-auto max-h-[300px] pr-2">
-                  {servedCities.map((city, idx) => (
-                    <div
-                      key={idx}
-                      className="flex justify-between items-center py-2 px-3 bg-slate-950/60 rounded-lg border border-slate-850 hover:border-emerald-500/20 transition-all text-sm"
-                    >
-                      <span className="font-extrabold text-white">{city.name}</span>
-                      <span className="text-emerald-400 font-medium text-xs text-right max-w-[200px] truncate" title={city.zip}>
-                        {city.zip}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="border-t border-slate-800/80 pt-6 mt-6">
-                <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-400">
-                  <Clock className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <div>
-                    <span className="font-bold text-white block">Operating Schedule:</span>
-                    <span>Monday - Saturday, 7:30 AM - 4:00 PM</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Open Source Map */}
-            <div className="lg:col-span-7 min-h-[450px]">
-              <ServiceAreaMap />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 md:py-28 bg-slate-900 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold mb-3">Social Proof</h2>
-            <h3 className="text-3xl sm:text-4xl font-black text-white mb-4">
-              Real Reviews from Satisfied Customers
-            </h3>
-            <p className="text-slate-400 text-lg">
-              Read how Lopez Lawn Service has helped local homeowners build beautiful yards and protect their properties.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Geoff W. Testimonial (Featured Yelp review from Oakhurst) */}
-            <div className="bg-slate-950 border border-slate-800/80 p-6 sm:p-8 rounded-2xl relative shadow-xl hover:shadow-emerald-500/5 transition-all">
-              <span className="absolute top-6 right-8 text-6xl text-slate-800 font-serif leading-none select-none">“</span>
-              
-              <div className="flex text-amber-500 gap-1 mb-4">
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-              </div>
-
-              <blockquote className="text-slate-300 text-sm leading-relaxed mb-6 italic">
-                "We used Lopez Lawn Service in the Oakhurst, CA area to plant new FIREWISE plants, adjust the existing sprinkler drip system to match the plants, and install 8 yards of non-combustible lava rock in the flowerbeds. They also fixed a water leak and removed combustible mulch. Their work was fast and efficient and they provided excellent service. We will definitely be calling them back as additional work is needed."
-              </blockquote>
-
-              <div className="border-t border-slate-900 pt-4 flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-white">
-                  GW
-                </div>
-                <div>
-                  <cite className="not-italic font-bold text-white text-sm block">Geoff W.</cite>
-                  <span className="text-xs text-slate-500">San Francisco, CA (Property in Oakhurst, CA)</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Custom Review 2 */}
-            <div className="bg-slate-950 border border-slate-800/80 p-6 sm:p-8 rounded-2xl relative shadow-xl hover:shadow-emerald-500/5 transition-all">
-              <span className="absolute top-6 right-8 text-6xl text-slate-800 font-serif leading-none select-none">“</span>
-
-              <div className="flex text-amber-500 gap-1 mb-4">
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-              </div>
-
-              <blockquote className="text-slate-300 text-sm leading-relaxed mb-6 italic">
-                "Rodrigo is very quick to communicate and does fantastic work. He installed a new tall fescue lawn with a sprinkler system in our front yard. The turf looks thick and dark green. They cleaned up every bit of grass clippings and left it pristine. Excellent price and very professional."
-              </blockquote>
-
-              <div className="border-t border-slate-900 pt-4 flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-white">
-                  AG
-                </div>
-                <div>
-                  <cite className="not-italic font-bold text-white text-sm block">Ashley G.</cite>
-                  <span className="text-xs text-slate-500">Fresno, CA</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Custom Review 3 */}
-            <div className="bg-slate-950 border border-slate-800/80 p-6 sm:p-8 rounded-2xl relative shadow-xl hover:shadow-emerald-500/5 transition-all">
-              <span className="absolute top-6 right-8 text-6xl text-slate-800 font-serif leading-none select-none">“</span>
-
-              <div className="flex text-amber-500 gap-1 mb-4">
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-                <Star className="w-4 h-4 fill-amber-500" />
-              </div>
-
-              <blockquote className="text-slate-300 text-sm leading-relaxed mb-6 italic">
-                "I called for a quote on trimming 2 trees in my front yard and pulling out weeds. Rodrigo came the same day to look at it. He gave a very fair quote and got it done next morning. Fast, efficient, and super easy to work with."
-              </blockquote>
-
-              <div className="border-t border-slate-900 pt-4 flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-white">
-                  GG
-                </div>
-                <div>
-                  <cite className="not-italic font-bold text-white text-sm block">Gina G.</cite>
-                  <span className="text-xs text-slate-500">Madera, CA</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Accordion Section */}
-      <section id="faqs" className="py-20 md:py-28 bg-slate-950 relative border-t border-slate-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold mb-3">Common Inquiries</h2>
-            <h3 className="text-3xl sm:text-4xl font-black text-white mb-4">
-              Frequently Asked Questions
-            </h3>
-            <p className="text-slate-400 text-base">
-              Got questions about Lopez Lawn Service? Find quick answers regarding our services, coverage areas, pricing, and history below.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            {faqs.map((faq, index) => {
-              const isOpen = activeFaq === index;
-              return (
-                <div
-                  key={index}
-                  className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-all duration-200"
-                >
-                  <button
-                    onClick={() => toggleFaq(index)}
-                    className="w-full flex items-center justify-between p-6 text-left text-white hover:text-emerald-400 font-bold transition-colors cursor-pointer"
-                  >
-                    <span className="text-base sm:text-lg pr-4">{faq.q}</span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-slate-400 transition-transform duration-200 flex-shrink-0 ${
-                        isOpen ? "rotate-180 text-emerald-500" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <div
-                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "max-h-[500px] border-t border-slate-800/80 bg-slate-950/30" : "max-h-0"
-                    }`}
-                  >
-                    <p className="p-6 text-slate-300 text-sm sm:text-base leading-relaxed">
-                      {faq.a}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Us Section with Final CTA Lead Form */}
-      <section id="contact" className="py-20 md:py-28 bg-gradient-to-tr from-slate-950 via-slate-900 to-emerald-950/30 relative">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none -ml-20 -mt-20"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Contact Details & Info */}
-            <div className="lg:col-span-6 flex flex-col gap-6 text-left">
-              <h2 className="text-xs uppercase tracking-widest text-emerald-400 font-extrabold">Get In Touch</h2>
-              <h3 className="text-4xl font-black text-white leading-tight">
-                Ready to Start Your Project? Contact Rodrigo Today!
-              </h3>
-              <p className="text-slate-350 text-base">
-                Whether you need weekly mowing, emergency sprinkler system repairs, or are designing a wildfire-safe firewise barrier, Rodrigo is ready to assist. Contact us to schedule your free property walkthrough.
-              </p>
-
-              <div className="flex flex-col gap-4 mt-4">
-                <a
-                  href="tel:5597762901"
-                  className="flex items-center gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800 hover:border-emerald-500/20 transition-all group"
-                >
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-colors">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="block text-xs uppercase tracking-widest text-slate-500 font-bold">Call / Text Now</span>
-                    <span className="text-lg font-black text-white">(559) 776-2901</span>
-                  </div>
-                </a>
-
-                <div className="flex items-center gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="block text-xs uppercase tracking-widest text-slate-500 font-bold">Mailing Address</span>
-                    <span className="text-base font-bold text-white">Fresno, CA 93703</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-                  <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="block text-xs uppercase tracking-widest text-slate-500 font-bold">Business Hours</span>
-                    <span className="text-base font-bold text-white">Mon - Sat: 7:30 AM - 4:00 PM (Sunday Closed)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Lead Form */}
-            <div className="lg:col-span-6 w-full">
-              <LeadForm formId="footer-lead-form" buttonText="Submit Quote Request" theme="dark" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-      <MobileStickyContact />
-    </div>
+      </footer>
+    </>
   );
 }

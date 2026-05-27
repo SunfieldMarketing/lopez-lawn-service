@@ -1,28 +1,49 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Hanken_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const hanken = Hanken_Grotesk({
+  weight: ["600", "700"],
   subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Lopez Lawn Service | Lawn Care & Sprinkler Repair in Fresno, CA",
-  description: "Get Fresno's best lawn care, mowing, sod installation, and sprinkler repair. Over 20 years of family-owned experience. Fast, clean, and reliable. Call (559) 776-2901 for a free quote!",
-  keywords: ["lawn care Fresno", "sprinkler repair Fresno", "lawn mowing Fresno", "sod installation Fresno", "weed removal Fresno", "firewise landscaping Fresno", "drip system repair Fresno", "Lopez Lawn Service"],
+  title: "Lopez Lawn Service | Fresno's Premium Lawn Care & Irrigation",
+  description:
+    "Expert lawn care, sod installation, sprinkler repair & firewise landscaping in Fresno, CA. Family-owned since 2017 with 20+ years of experience. 5.0 stars on Yelp. Call (559) 776-2901 for a free quote!",
+  keywords: [
+    "lawn care Fresno",
+    "sprinkler repair Fresno CA",
+    "sod installation Fresno",
+    "lawn mowing Fresno",
+    "weed removal Fresno",
+    "firewise landscaping",
+    "irrigation repair Fresno",
+    "Lopez Lawn Service",
+    "lawn service Clovis CA",
+    "lawn service Madera CA",
+  ],
   authors: [{ name: "Rodrigo L." }],
   openGraph: {
-    title: "Lopez Lawn Service | Lawn Care & Landscaping in Fresno, CA",
-    description: "Fresno's premier family-owned lawn care, sprinkler repair, and sod installation service. Rated 5.0 stars. Established in 2017.",
+    title: "Lopez Lawn Service | Fresno's Premium Lawn Care",
+    description:
+      "Expert sod installation, sprinkler repair & lawn maintenance in Fresno, CA. 5.0 Stars on Yelp. Family-owned & operated since 2017.",
     type: "website",
-    phoneNumbers: ["(559) 776-2901"],
-  }
+    locale: "en_US",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -31,11 +52,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`light ${hanken.variable} ${inter.variable}`}>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block"
+        />
+      </head>
+      <body className="bg-background text-on-background font-body-md overflow-x-hidden">
+        {children}
+      </body>
     </html>
   );
 }
