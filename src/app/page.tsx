@@ -7,7 +7,7 @@ export default function Home() {
       <Navbar />
       <main>
         {/* Hero Section */}
-        <section className="relative min-h-[900px] flex items-center pt-xxl overflow-hidden">
+        <section className="relative min-h-[900px] flex items-center pt-24 overflow-hidden">
           <div className="absolute inset-0 z-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -18,9 +18,9 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent md:via-background/60"></div>
           </div>
           <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="max-w-xl">
-                <div className="inline-flex items-center gap-sm px-md py-xs bg-secondary-container text-on-secondary-container rounded-full mb-md shadow-sm border border-secondary/20">
+                <div className="inline-flex items-center gap-2 px-4 py-1 bg-secondary-container text-on-secondary-container rounded-full mb-4 shadow-sm border border-secondary/20">
                   <span
                     className="material-symbols-outlined text-[18px]"
                     style={{ fontVariationSettings: "'FILL' 1" }}
@@ -31,25 +31,25 @@ export default function Home() {
                     5.0 Stars on Yelp
                   </span>
                 </div>
-                <h1 className="font-display-lg text-display-lg md:text-[64px] leading-tight mb-md text-on-background drop-shadow-md">
+                <h1 className="font-display-lg text-display-lg md:text-[64px] leading-tight mb-4 text-on-background drop-shadow-md">
                   Expert Lawn Care <br />
                   <span className="text-primary">for Fresno Homes</span>
                 </h1>
-                <p className="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-lg drop-shadow-sm font-medium">
+                <p className="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg drop-shadow-sm font-medium">
                   Elevate your curb appeal with precision mowing, sod
                   installation, and professional irrigation repair. We deliver
                   Pro-Max quality for property owners who demand excellence.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-md">
+                <div className="flex flex-col sm:flex-row gap-4">
                   <a
-                    className="px-xl py-lg bg-primary text-on-primary rounded-xl font-headline-md text-center shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-sm"
+                    className="px-8 py-4 bg-primary text-on-primary rounded-xl font-headline-md text-center shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
                     href="#quote"
                   >
                     Get a Free Quote
                     <span className="material-symbols-outlined">arrow_forward</span>
                   </a>
                   <a
-                    className="px-xl py-lg bg-surface/90 backdrop-blur-sm border-2 border-primary text-primary text-center rounded-xl font-headline-md hover:bg-primary/5 transition-all flex items-center justify-center gap-sm"
+                    className="px-8 py-4 bg-surface/90 backdrop-blur-sm border-2 border-primary text-primary text-center rounded-xl font-headline-md hover:bg-primary/5 transition-all flex items-center justify-center gap-2"
                     href="#portfolio"
                   >
                     View Portfolio
@@ -59,23 +59,23 @@ export default function Home() {
               </div>
               {/* Hero Lead Form */}
               <div className="hidden lg:block">
-                <div className="bg-surface-container-lowest/95 backdrop-blur-md p-xl rounded-3xl shadow-2xl border border-white/50 max-w-md ml-auto">
-                  <h3 className="font-headline-md text-headline-md mb-xs text-primary">
+                <div className="bg-surface-container-lowest/95 backdrop-blur-md p-8 rounded-3xl shadow-2xl border border-white/50 max-w-md ml-auto">
+                  <h3 className="font-headline-md text-headline-md mb-2 text-primary">
                     Get Your Free Quote
                   </h3>
-                  <p className="font-body-md text-on-surface-variant mb-lg">
+                  <p className="font-body-md text-on-surface-variant mb-6">
                     Transform your lawn today.
                   </p>
-                  <form className="space-y-md">
+                  <form className="space-y-4">
                     <div>
                       <label
-                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        className="block font-label-md text-on-surface mb-1 font-semibold"
                         htmlFor="hero-name"
                       >
                         Full Name
                       </label>
                       <input
-                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                         id="hero-name"
                         placeholder="John Doe"
                         type="text"
@@ -83,13 +83,13 @@ export default function Home() {
                     </div>
                     <div>
                       <label
-                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        className="block font-label-md text-on-surface mb-1 font-semibold"
                         htmlFor="hero-phone"
                       >
                         Phone Number
                       </label>
                       <input
-                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                         id="hero-phone"
                         placeholder="(559) 000-0000"
                         type="tel"
@@ -97,13 +97,13 @@ export default function Home() {
                     </div>
                     <div>
                       <label
-                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        className="block font-label-md text-on-surface mb-1 font-semibold"
                         htmlFor="hero-service"
                       >
                         Desired Service
                       </label>
                       <select
-                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                         id="hero-service"
                       >
                         <option>Sod Installation</option>
@@ -114,13 +114,13 @@ export default function Home() {
                     </div>
                     <div>
                       <label
-                        className="block font-label-md text-on-surface mb-xs font-semibold"
+                        className="block font-label-md text-on-surface mb-1 font-semibold"
                         htmlFor="hero-desc"
                       >
                         Project Description
                       </label>
                       <textarea
-                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
+                        className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
                         id="hero-desc"
                         placeholder="Briefly tell us about your lawn needs..."
                         rows={2}
@@ -128,11 +128,11 @@ export default function Home() {
                     </div>
                     <button
                       type="button"
-                      className="w-full py-md bg-primary text-on-primary rounded-xl font-headline-md shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all active:scale-95"
+                      className="w-full py-3 bg-primary text-on-primary rounded-xl font-headline-md shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all active:scale-95 mt-2"
                     >
                       Get My Free Quote
                     </button>
-                    <div className="flex items-center justify-center gap-xs mt-md py-xs px-sm bg-primary/10 text-primary rounded-lg">
+                    <div className="flex items-center justify-center gap-1 mt-4 py-2 px-3 bg-primary/10 text-primary rounded-lg">
                       <span className="material-symbols-outlined text-sm">
                         bolt
                       </span>
@@ -148,9 +148,9 @@ export default function Home() {
         </section>
 
         {/* About Us Section */}
-        <section className="py-xxl bg-surface" id="about">
+        <section className="py-20 bg-surface" id="about">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="relative">
                 <div className="rounded-2xl overflow-hidden shadow-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -160,8 +160,8 @@ export default function Home() {
                     src="https://lh3.googleusercontent.com/aida/ADBb0ugmOUsx9LTnsnhhNAUWTenO5Xd836Mwf--CFwMzon6i0fwKcC-WK03YEiB91WssGvYwglAoTY7GP24esh12xkuLVYZCRs1Vr0w6quCMWVXf8nvsVwvUb1kCzK9BeRYBuL3tRRnXH85mLstTqyO5D3OmcLQZVwhqsP7yZA9Qhcy32XMtcyznBYlJZ_V3NxNtoP8pHC-h82dSbsqlQfu2d58z3Y7ahVMRR_1yc8Cufv-v_lgLY11ziqCYR-Vo"
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 bg-primary text-on-primary p-lg rounded-xl shadow-xl hidden md:block border-2 border-white">
-                  <div className="flex items-center gap-sm">
+                <div className="absolute -bottom-6 -right-6 bg-primary text-on-primary p-6 rounded-xl shadow-xl hidden md:block border-2 border-white">
+                  <div className="flex items-center gap-4">
                     <span className="material-symbols-outlined text-[40px]">
                       family_history
                     </span>
@@ -170,13 +170,13 @@ export default function Home() {
                         Family Owned
                       </p>
                       <p className="font-label-sm opacity-90 text-white">
-                        Valley Values Since 2017
+                        Valley Values Since 2003
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="flex flex-col gap-md">
+              <div className="flex flex-col gap-6">
                 <h2 className="font-display-lg text-headline-lg text-primary">
                   Rooted in Fresno Excellence
                 </h2>
@@ -186,8 +186,8 @@ export default function Home() {
                   raised in the heart of the Valley, we understand the unique
                   challenges of Fresno&apos;s climate.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg mt-md">
-                  <div className="flex gap-md bg-surface-container-low p-md rounded-xl border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4">
+                  <div className="flex gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant/20 hover:border-primary/30 transition-colors">
                     <span className="material-symbols-outlined text-primary flex-shrink-0 text-[28px]">
                       check_circle
                     </span>
@@ -201,7 +201,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex gap-md bg-surface-container-low p-md rounded-xl border border-outline-variant/20 hover:border-primary/30 transition-colors">
+                  <div className="flex gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant/20 hover:border-primary/30 transition-colors">
                     <span className="material-symbols-outlined text-primary flex-shrink-0 text-[28px]">
                       check_circle
                     </span>
@@ -222,10 +222,10 @@ export default function Home() {
         </section>
 
         {/* Comprehensive Services Section */}
-        <section className="py-xxl bg-surface-container-lowest" id="services">
+        <section className="py-20 bg-surface-container-lowest" id="services">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-xl">
-              <h2 className="font-display-lg text-headline-lg mb-sm text-on-surface">
+            <div className="text-center mb-12">
+              <h2 className="font-display-lg text-headline-lg mb-4 text-on-surface">
                 Premium Lawn Solutions
               </h2>
               <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
@@ -233,7 +233,7 @@ export default function Home() {
                 treat every lawn like a masterpiece.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
                   title: "Sod Installation",
@@ -272,8 +272,8 @@ export default function Home() {
                       src={svc.img}
                     />
                   </div>
-                  <div className="p-lg flex flex-col flex-grow">
-                    <div className="flex items-center gap-sm mb-md">
+                  <div className="p-6 flex flex-col flex-grow">
+                    <div className="flex items-center gap-2 mb-4">
                       <span className="material-symbols-outlined text-primary text-[28px]">
                         {svc.icon}
                       </span>
@@ -281,12 +281,12 @@ export default function Home() {
                         {svc.title}
                       </h3>
                     </div>
-                    <p className="font-body-md text-on-surface-variant mb-xl flex-grow leading-relaxed">
+                    <p className="font-body-md text-on-surface-variant mb-6 flex-grow leading-relaxed">
                       {svc.desc}
                     </p>
                     <a
                       href="#quote"
-                      className="text-primary font-label-md flex items-center gap-xs hover:gap-sm transition-all font-semibold"
+                      className="text-primary font-label-md flex items-center gap-1 hover:gap-2 transition-all font-semibold"
                     >
                       Learn More
                       <span className="material-symbols-outlined text-sm">
@@ -297,10 +297,10 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="mt-xl text-center">
+            <div className="mt-12 text-center">
               <a
                 href="#quote"
-                className="inline-block px-xl py-lg bg-primary text-on-primary rounded-xl font-headline-md shadow-md hover:shadow-lg hover:-translate-y-1 transition-all"
+                className="inline-block px-8 py-4 bg-primary text-on-primary rounded-xl font-headline-md shadow-md hover:shadow-lg hover:-translate-y-1 transition-all"
               >
                 Request Pricing for All Services
               </a>
@@ -309,34 +309,44 @@ export default function Home() {
         </section>
 
         {/* Service Area Section */}
-        <section className="py-xxl bg-surface-container-low" id="area">
+        <section className="py-20 bg-surface-container-low" id="area">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="font-display-lg text-headline-lg mb-md text-primary">
+                <h2 className="font-display-lg text-headline-lg mb-6 text-primary">
                   Serving the Heart of the Valley
                 </h2>
-                <p className="font-body-lg text-on-surface-variant mb-xl leading-relaxed">
+                <p className="font-body-lg text-on-surface-variant mb-8 leading-relaxed">
                   We provide premium lawn care to homeowners across the greater
                   Central Valley. We cover all zip codes within a 30-mile radius
-                  of Fresno, including 93722, 93611, 93637, and more.
+                  of Fresno, bringing our expert services right to your doorstep.
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-md mb-xl">
-                  {["Fresno", "Clovis", "Madera", "Sanger", "Fowler", "Selma"].map(
-                    (city) => (
-                      <div
-                        key={city}
-                        className="flex items-center justify-center sm:justify-start gap-sm p-md bg-surface rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:bg-primary/5 transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-primary">
-                          location_on
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                  {[
+                    { city: "Fresno", zips: "93701 - 93730" },
+                    { city: "Clovis", zips: "93611, 93612, 93619" },
+                    { city: "Madera", zips: "93636, 93637, 93638" },
+                    { city: "Sanger", zips: "93657" },
+                    { city: "Fowler", zips: "93625" },
+                    { city: "Selma", zips: "93662" },
+                  ].map((area) => (
+                    <div
+                      key={area.city}
+                      className="flex items-center justify-start gap-4 p-4 bg-surface rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:bg-primary/5 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-primary text-[28px]">
+                        location_on
+                      </span>
+                      <div>
+                        <span className="block font-headline-md text-lg font-semibold text-on-surface leading-tight">
+                          {area.city}
                         </span>
-                        <span className="font-label-md text-base font-semibold text-on-surface">
-                          {city}
+                        <span className="block font-body-md text-sm text-on-surface-variant">
+                          {area.zips}
                         </span>
                       </div>
-                    )
-                  )}
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="relative">
@@ -347,9 +357,9 @@ export default function Home() {
                     className="w-full h-full border-0 transition-all duration-700"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102313.123456789!2d-119.85!3d36.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80945de154971ad3%3A0x7aa98cc754c13392!2sFresno%2C%20CA!5e0!3m2!1sen!2sus!4v1715800000000!5m2!1sen!2sus"
+                    src="https://maps.google.com/maps?q=Fresno,CA&t=&z=9&ie=UTF8&iwloc=&output=embed"
                   ></iframe>
-                  <div className="absolute bottom-md left-md bg-surface/90 backdrop-blur p-md rounded-xl border border-outline-variant/30 hidden sm:flex items-center justify-between shadow-lg">
+                  <div className="absolute bottom-4 left-4 bg-surface/90 backdrop-blur p-4 rounded-xl border border-outline-variant/30 hidden sm:flex items-center justify-between shadow-lg">
                     <div>
                       <p className="font-label-sm text-[10px] uppercase text-primary font-bold tracking-wider">
                         Base of Operations
@@ -358,11 +368,11 @@ export default function Home() {
                         N. Blackstone Ave, Fresno
                       </p>
                     </div>
-                    <span className="material-symbols-outlined text-primary ml-md text-[28px]">
+                    <span className="material-symbols-outlined text-primary ml-4 text-[28px]">
                       explore
                     </span>
                   </div>
-                  <div className="absolute bottom-4 right-4 glass-card p-md rounded-xl shadow-xl border border-primary/20 bg-surface/95">
+                  <div className="absolute top-4 right-4 glass-card p-4 rounded-xl shadow-xl border border-primary/20 bg-surface/95">
                     <div className="text-center">
                       <p className="text-headline-lg text-primary font-bold leading-none text-4xl">
                         15+
@@ -379,19 +389,19 @@ export default function Home() {
         </section>
 
         {/* Portfolio Section with Interactive Slider */}
-        <section className="py-xxl bg-surface" id="portfolio">
+        <section className="py-20 bg-surface" id="portfolio">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-md">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
               <div>
-                <h2 className="font-display-lg text-headline-lg mb-xs text-on-surface">
+                <h2 className="font-display-lg text-headline-lg mb-2 text-on-surface">
                   Results You Can See
                 </h2>
                 <p className="font-body-lg text-on-surface-variant">
-                  Real transformations from our recent Fresno projects.
+                  We specialize in complete lawn restorations. Drag the slider to see how we turn neglected properties into vibrant, healthy landscapes.
                 </p>
               </div>
-              <div className="flex gap-md">
-                <div className="px-lg py-sm glass-card rounded-lg flex items-center gap-sm bg-primary/5 border-primary/20">
+              <div className="flex gap-4">
+                <div className="px-6 py-2 glass-card rounded-lg flex items-center gap-2 bg-primary/5 border-primary/20">
                   <span className="material-symbols-outlined text-primary text-[24px]">
                     verified
                   </span>
@@ -401,22 +411,22 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <BeforeAfterSlider />
-              <div className="space-y-xl">
-                <div className="bg-surface-container-lowest p-xl rounded-2xl border border-outline-variant/50 shadow-lg">
-                  <h4 className="font-headline-md text-headline-md text-primary mb-md">
+              <div className="space-y-8">
+                <div className="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/50 shadow-lg">
+                  <h4 className="font-headline-md text-headline-md text-primary mb-4">
                     The Lopez Difference
                   </h4>
-                  <p className="font-body-md text-on-surface-variant mb-xl leading-relaxed text-lg">
+                  <p className="font-body-md text-on-surface-variant mb-8 leading-relaxed text-lg">
                     Our signature &quot;Nice dark green tall fescue&quot;
                     installation includes specialized irrigation valve
                     replacements to ensure optimal hydration in Fresno&apos;s
-                    valley climate.
+                    valley climate. A healthy lawn is more resilient to heat and requires less water in the long run.
                   </p>
-                  <div className="flex flex-col gap-md">
+                  <div className="flex flex-col gap-4">
                     <a
-                      className="w-full px-xl py-lg bg-primary text-on-primary text-center rounded-xl font-headline-md shadow hover:bg-primary/90 transition-all flex justify-center items-center gap-sm"
+                      className="w-full px-8 py-4 bg-primary text-on-primary text-center rounded-xl font-headline-md shadow hover:bg-primary/90 transition-all flex justify-center items-center gap-2"
                       href="#quote"
                     >
                       Get a Free Quote Today
@@ -432,10 +442,10 @@ export default function Home() {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-xxl bg-surface-container" id="reviews">
+        <section className="py-20 bg-surface-container" id="reviews">
           <div className="max-w-7xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-xl">
-              <h2 className="font-display-lg text-headline-lg mb-sm text-on-surface">
+            <div className="text-center mb-12">
+              <h2 className="font-display-lg text-headline-lg mb-4 text-on-surface">
                 What Your Neighbors Say
               </h2>
               <p className="font-body-lg text-on-surface-variant">
@@ -443,7 +453,7 @@ export default function Home() {
                 reputation in Fresno.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 {
                   text: "Lopez Lawn Service transformed my yard in just two days. The sprinkler repair was perfect and the new sod is incredibly dark and lush.",
@@ -466,9 +476,9 @@ export default function Home() {
               ].map((rev, i) => (
                 <div
                   key={i}
-                  className="bg-surface p-xl rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col hover:shadow-md transition-shadow"
+                  className="bg-surface p-8 rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col hover:shadow-md transition-shadow"
                 >
-                  <div className="flex text-primary mb-md gap-1">
+                  <div className="flex text-primary mb-6 gap-1">
                     {[...Array(5)].map((_, j) => (
                       <span
                         key={j}
@@ -479,10 +489,10 @@ export default function Home() {
                       </span>
                     ))}
                   </div>
-                  <p className="font-body-md text-on-surface italic mb-xl flex-grow leading-relaxed">
+                  <p className="font-body-md text-on-surface italic mb-8 flex-grow leading-relaxed">
                     &quot;{rev.text}&quot;
                   </p>
-                  <div className="flex items-center gap-md pt-md border-t border-outline-variant/20">
+                  <div className="flex items-center gap-4 pt-6 border-t border-outline-variant/20">
                     {rev.img ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -511,17 +521,17 @@ export default function Home() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-xxl bg-surface" id="faq">
+        <section className="py-20 bg-surface" id="faq">
           <div className="max-w-3xl mx-auto px-6 md:px-8">
-            <div className="text-center mb-xl">
-              <h2 className="font-display-lg text-headline-lg mb-sm text-on-surface">
+            <div className="text-center mb-12">
+              <h2 className="font-display-lg text-headline-lg mb-4 text-on-surface">
                 Frequently Asked Questions
               </h2>
               <p className="font-body-lg text-on-surface-variant">
                 Got questions? We&apos;ve got answers.
               </p>
             </div>
-            <div className="space-y-md">
+            <div className="space-y-4">
               {[
                 {
                   q: "What is the best time of year to install new sod in Fresno?",
@@ -544,13 +554,13 @@ export default function Home() {
                   key={i}
                   className="group bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden"
                 >
-                  <summary className="flex justify-between items-center p-lg cursor-pointer list-none font-headline-md text-[18px] font-semibold text-on-surface hover:bg-surface-container transition-colors">
+                  <summary className="flex justify-between items-center p-6 cursor-pointer list-none font-headline-md text-[18px] font-semibold text-on-surface hover:bg-surface-container transition-colors">
                     {faq.q}
                     <span className="material-symbols-outlined faq-icon faq-transition text-primary">
                       expand_more
                     </span>
                   </summary>
-                  <div className="px-lg pb-lg font-body-md text-on-surface-variant leading-relaxed">
+                  <div className="px-6 pb-6 font-body-md text-on-surface-variant leading-relaxed">
                     {faq.a}
                   </div>
                 </details>
@@ -561,7 +571,7 @@ export default function Home() {
 
         {/* Footer Lead Section */}
         <section
-          className="py-xxl bg-primary-container/10 border-y border-outline-variant/20 relative overflow-hidden"
+          className="py-20 bg-primary-container/10 border-y border-outline-variant/20 relative overflow-hidden"
           id="quote"
         >
           {/* Decorative background elements */}
@@ -569,18 +579,18 @@ export default function Home() {
           <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-xxl items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="font-display-lg text-headline-lg mb-md text-primary">
+                <h2 className="font-display-lg text-headline-lg mb-6 text-primary">
                   Ready for Greener Pastures?
                 </h2>
-                <p className="font-body-lg text-on-surface-variant mb-xl leading-relaxed text-lg">
+                <p className="font-body-lg text-on-surface-variant mb-12 leading-relaxed text-lg">
                   Join hundreds of satisfied Fresno homeowners. Submit your
                   project details below and we&apos;ll get back to you with a
                   personalized, free quote within hours.
                 </p>
-                <div className="space-y-lg">
-                  <div className="flex items-center gap-lg bg-surface/50 p-md rounded-xl">
+                <div className="space-y-8">
+                  <div className="flex items-center gap-6 bg-surface/50 p-4 rounded-xl">
                     <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
                       <span className="material-symbols-outlined text-[28px]">
                         verified_user
@@ -595,7 +605,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-lg bg-surface/50 p-md rounded-xl">
+                  <div className="flex items-center gap-6 bg-surface/50 p-4 rounded-xl">
                     <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0">
                       <span className="material-symbols-outlined text-[28px]">
                         support_agent
@@ -613,22 +623,22 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="bg-surface p-xl md:p-8 rounded-3xl shadow-xl border border-outline-variant/50 relative">
+              <div className="bg-surface p-8 md:p-10 rounded-3xl shadow-xl border border-outline-variant/50 relative">
                 {/* Form header accent */}
                 <div className="absolute top-0 left-0 w-full h-2 bg-primary rounded-t-3xl"></div>
                 <h3 className="font-headline-md text-2xl mb-6 text-on-surface">
                   Request Your Estimate
                 </h3>
-                <form className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <form className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
                     <label
-                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      className="block font-label-md text-on-surface mb-2 font-semibold"
                       htmlFor="foot-name"
                     >
                       Full Name
                     </label>
                     <input
-                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                       id="foot-name"
                       placeholder="John Doe"
                       type="text"
@@ -636,13 +646,13 @@ export default function Home() {
                   </div>
                   <div>
                     <label
-                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      className="block font-label-md text-on-surface mb-2 font-semibold"
                       htmlFor="foot-phone"
                     >
                       Phone Number
                     </label>
                     <input
-                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                       id="foot-phone"
                       placeholder="(559) 000-0000"
                       type="tel"
@@ -650,13 +660,13 @@ export default function Home() {
                   </div>
                   <div>
                     <label
-                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      className="block font-label-md text-on-surface mb-2 font-semibold"
                       htmlFor="foot-service"
                     >
                       Service Requested
                     </label>
                     <select
-                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                       id="foot-service"
                     >
                       <option>Sod Installation</option>
@@ -667,22 +677,22 @@ export default function Home() {
                   </div>
                   <div className="sm:col-span-2">
                     <label
-                      className="block font-label-md text-on-surface mb-xs font-semibold"
+                      className="block font-label-md text-on-surface mb-2 font-semibold"
                       htmlFor="foot-desc"
                     >
                       Project Description
                     </label>
                     <textarea
-                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
+                      className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
                       id="foot-desc"
                       placeholder="Describe your project size, condition, or any specific concerns..."
                       rows={4}
                     ></textarea>
                   </div>
-                  <div className="sm:col-span-2 pt-2">
+                  <div className="sm:col-span-2 pt-4">
                     <button
                       type="button"
-                      className="w-full py-lg bg-primary text-on-primary rounded-xl font-headline-md shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-sm text-lg"
+                      className="w-full py-4 bg-primary text-on-primary rounded-xl font-headline-md shadow-lg hover:bg-primary/90 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2 text-lg"
                     >
                       Get My Free Quote
                       <span className="material-symbols-outlined">
@@ -699,19 +709,19 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/20 full-width">
-        <div className="w-full px-6 md:px-8 py-xxl flex flex-col md:flex-row justify-between items-start gap-xl max-w-7xl mx-auto">
+        <div className="w-full px-6 md:px-8 py-16 flex flex-col md:flex-row justify-between items-start gap-12 max-w-7xl mx-auto">
           <div className="max-w-xs">
-            <div className="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim mb-md">
+            <div className="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim mb-4">
               Lopez Lawn Service
             </div>
-            <p className="font-body-md text-on-surface-variant dark:text-surface-variant mb-md leading-relaxed">
+            <p className="font-body-md text-on-surface-variant dark:text-surface-variant mb-4 leading-relaxed">
               Fresno&apos;s premier lawn care specialists. Licensed, insured,
               and dedicated to greening the valley one lawn at a time.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-xl w-full md:w-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 w-full md:w-auto">
             <div>
-              <h5 className="font-label-sm text-label-sm uppercase text-primary mb-md font-bold tracking-wider">
+              <h5 className="font-label-sm text-label-sm uppercase text-primary mb-4 font-bold tracking-wider">
                 Services
               </h5>
               <ul className="space-y-3">
@@ -742,17 +752,17 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h5 className="font-label-sm text-label-sm uppercase text-primary mb-md font-bold tracking-wider">
+              <h5 className="font-label-sm text-label-sm uppercase text-primary mb-4 font-bold tracking-wider">
                 Quick Links
               </h5>
               <ul className="space-y-3 text-body-md text-on-surface-variant dark:text-surface-variant">
-                <li className="flex items-center gap-xs font-medium">
+                <li className="flex items-center gap-2 font-medium">
                   <span className="material-symbols-outlined text-[20px]">
                     schedule
                   </span>{" "}
                   Mon-Fri: 7:30 AM - 4:00 PM
                 </li>
-                <li className="flex items-center gap-xs font-semibold text-primary">
+                <li className="flex items-center gap-2 font-semibold text-primary">
                   <span
                     className="material-symbols-outlined text-[20px]"
                     style={{ fontVariationSettings: "'FILL' 1" }}
@@ -765,11 +775,11 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-6 md:px-8 py-lg border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center gap-md">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 py-6 border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant font-medium">
             © {new Date().getFullYear()} Lopez Lawn Service Fresno. Licensed & Insured.
           </p>
-          <div className="flex gap-lg">
+          <div className="flex gap-6">
             <a
               className="text-on-surface-variant hover:text-primary transition-colors"
               href="#"

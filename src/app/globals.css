@@ -65,16 +65,6 @@
   --font-body-md: var(--font-inter), "Inter", sans-serif;
   --font-label-md: var(--font-inter), "Inter", sans-serif;
   --font-label-sm: var(--font-inter), "Inter", sans-serif;
-
-  /* ── Custom Spacing Scale ── */
-  --spacing-xxl: 48px;
-  --spacing-xl: 32px;
-  --spacing-lg: 24px;
-  --spacing-gutter: 24px;
-  --spacing-md: 16px;
-  --spacing-base: 8px;
-  --spacing-sm: 8px;
-  --spacing-xs: 4px;
 }
 
 /* ── Global Base ── */

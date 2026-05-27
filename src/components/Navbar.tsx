@@ -57,10 +57,10 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="flex items-center gap-md">
+          <div className="flex items-center gap-4">
             <a
               href="tel:5597762901"
-              className="hidden lg:flex items-center gap-xs px-lg py-sm bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:shadow-lg transition-all active:scale-95"
+              className="hidden lg:flex items-center gap-2 px-6 py-2 bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:shadow-lg transition-all active:scale-95"
             >
               <span className="material-symbols-outlined text-[20px]">phone</span>
               Call (559) 776-2901
